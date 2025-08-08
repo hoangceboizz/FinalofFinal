@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Đăng nhập AgriBot</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+    input { padding: 10px; margin: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🔐 FarmBot Login</h1>
+  <form action="/login" method="POST">
+    <input type="password" name="passkey" placeholder="Nhập passkey" required />
+    <br />
+    <button type="submit">Login</button>
+    <button onclick="window.location.href='/logout'">🔓 Logout</button>
+  </form>
+</body>
+</html>

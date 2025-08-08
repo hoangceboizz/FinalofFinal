@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FarmBot Dashboard 🍕</title>
+  <link rel="stylesheet" href="style/style.css" />
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <h1>AgriBot Dashboard 🤖</h1>
+
+  <!-- MQTT Connection Status -->
+  <div id="mqtt-status">🔌 MQTT: Đang kết nối...</div>
+  <div id="loading">⏳ Đang nhận dữ liệu từ MQTT...</div>
+
+  <!-- Top row: Controls & State (chia đều) -->
+  <div class="container">
+    <div class="card">
+      <h2>Controls 🦾</h2>
+      <div class="controls-row">
+        <button onclick="startMachine()">Start</button>
+        <button onclick="EndMachine()">Stop</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>State 😉</h2>
+      <div id="state-text">Not powered on yet ☠️</div>
+    </div>
+  </div>
+
+  <!-- Khung chia đôi ngang: GardenBot | ImageDetection -->
+  <div id="general">
+    <!-- Khung GardenBot -->
+    <div id="gardenbot">
+      <h3>GardenBot 🌱</h3>
+      <!-- Kích thước canvas thực (dùng để vẽ theo axisWidth=800, axisHeight=500) -->
+      <canvas id="gardenCanvas" width="850" height="550"></canvas>
+    </div>
+
+    <!-- Khung Image Detection -->
+    <div id="imagedetection">
+      <h3>Image Scanning_Detection 📷</h3>
+      <div class="image-box">
+        <!-- ảnh sẽ được set src từ mqtt.js khi nhận topic farmbot/image -->
+        <img id="detectionImage" src="" alt="No image">
+      </div>
+    </div>
+  </div>
+
+  <!-- giữ file mqtt.js của bạn (không sửa logic) -->
+  <script src="js/mqtt.js"></script>
+</body>
+</html>
